@@ -119,13 +119,13 @@
     const quoteTimer = setInterval(showQuote, 3500);
     const buildUrl = "Build";
     const config = {
-      dataUrl: buildUrl + "/dee71ba9fea8de08b3974fe9e04f1405.data.unityweb",
-      frameworkUrl: buildUrl + "/f057aa1d74d2fa27c303ea86ec62b33d.framework.js.unityweb",
-      codeUrl: buildUrl + "/b3da20f734da36300f51bd94e8af8d2d.wasm.unityweb",
+      dataUrl: buildUrl + "/6b9a71553950c9cf116f3d57fceca0b0.data.unityweb",
+      frameworkUrl: buildUrl + "/4b14e7936b32a9874ea80a395f1df798.framework.js.unityweb",
+      codeUrl: buildUrl + "/8c9577e0e596575cdb633c5ba4602726.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "STudio3474",
       productName: "Purrista Mahjong",
-      productVersion: "0.29.7",
+      productVersion: "0.29.8",
       // phones report 3x; 2x keeps iOS Safari inside its memory limits
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner: (text, type) => { if (type === "error") { msg.dataset.error = "1"; msg.textContent = text; } },
@@ -146,7 +146,7 @@
                            : "Your browser does not support WebGL 2. Please try an up-to-date Chrome, Safari 15+ or Edge.";
     }
     const script = document.createElement("script");
-    script.src = buildUrl + "/4e88c543ce1bd8cb3a598a3465d53cb6.loader.js";
+    script.src = buildUrl + "/4741882bc7b161bde451c7380962aebc.loader.js";
     script.onload = () => {
       createUnityInstance(canvas, config, p => { fill.style.width = Math.round(p * 90) + "%"; document.querySelector("#pct").textContent = "%" + Math.round(p * 90); })
         .then((instance) => {
