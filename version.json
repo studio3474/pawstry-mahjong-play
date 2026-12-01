@@ -1,7 +1,7 @@
 {
-  "latest": "0.29.9",
+  "latest": "0.30.0",
   "min": "0.20.0",
-  "reward": true,
+  "reward": false,
   "interval_hours": 24,
   "max_shows": 3
 }
