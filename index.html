@@ -39,12 +39,18 @@
     #cup { position: absolute; right: -34px; bottom: 8px; width: 56px; height: 56px; background: url("TemplateData/cup.png") center/contain no-repeat; animation: sway 1.4s ease-in-out infinite; }
     @keyframes sway { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-3px); } }
     #pct { position: absolute; left: 50%; bottom: calc(17% - 34px); transform: translateX(-50%); color: #fff2d6; font: 700 15px/1 sans-serif; text-shadow: 0 2px 4px rgba(0,0,0,.6); }
+    /* New Year weeks (15 Dec - 3 Jan, as in the game): light snow over the loading scene, like the game screen */
+    #snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .85; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translate(var(--dx), calc(100vh + 24px)); } }
+    @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
   </style>
 </head>
 <body>
   <div id="wrap"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
   <div id="loading"><div id="scene">
     <div id="veil"></div>
+    <div id="snow"></div>
     <img id="logo" src="TemplateData/logo.png" alt="Purrista Mahjong">
     <div id="msg"></div>
     <div id="bar"><div id="fill"><div id="cup"></div></div></div><div id="pct">%0</div>
@@ -106,6 +112,18 @@
 
     const canvas = document.querySelector("#unity-canvas");
     const loading = document.querySelector("#loading");
+    (function () {
+      const d = new Date(), m = d.getMonth(), day = d.getDate();
+      if (!((m === 11 && day >= 15) || (m === 0 && day <= 3))) return;
+      const box = document.querySelector("#snow");
+      for (let i = 0; i < 28; i++) {
+        const f = document.createElement("div"), size = 3 + Math.random() * 5;
+        f.className = "flake";
+        f.style.cssText = "left:" + (Math.random() * 100) + "%;width:" + size + "px;height:" + size + "px;--dx:" + (Math.random() * 60 - 30)
+          + "px;animation-duration:" + (6 + Math.random() * 6) + "s;animation-delay:-" + (Math.random() * 12) + "s;opacity:" + (0.5 + Math.random() * 0.4);
+        box.appendChild(f);
+      }
+    })();
     const fill = document.querySelector("#fill");
     const msg = document.querySelector("#msg");
     // famous sayings with their authors while the game loads (same list as in the game)
@@ -119,13 +137,13 @@
     const quoteTimer = setInterval(showQuote, 3500);
     const buildUrl = "Build";
     const config = {
-      dataUrl: buildUrl + "/456a97ad0bcd64c9ae689929baa55665.data.unityweb",
-      frameworkUrl: buildUrl + "/a26973a6f186e0baa5ed77e2119b7d07.framework.js.unityweb",
-      codeUrl: buildUrl + "/86d48616654f00f9f8010eecea14c6de.wasm.unityweb",
+      dataUrl: buildUrl + "/574580914357f325d4a8542e3782b2e4.data.unityweb",
+      frameworkUrl: buildUrl + "/efa181270e382c90103ec5b93a88f427.framework.js.unityweb",
+      codeUrl: buildUrl + "/5b5f510d8e9d556ac88e606e176e5928.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "STudio3474",
       productName: "Purrista Mahjong",
-      productVersion: "0.31.3",
+      productVersion: "0.32.0",
       // phones report 3x; 2x keeps iOS Safari inside its memory limits
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner: (text, type) => { if (type === "error") { msg.dataset.error = "1"; msg.textContent = text; } },
@@ -146,7 +164,7 @@
                            : "Your browser does not support WebGL 2. Please try an up-to-date Chrome, Safari 15+ or Edge.";
     }
     const script = document.createElement("script");
-    script.src = buildUrl + "/da56779fd2a72cd3540212ad56878356.loader.js";
+    script.src = buildUrl + "/2e3b026be80f733878213e93139bb389.loader.js";
     script.onload = () => {
       createUnityInstance(canvas, config, p => { fill.style.width = Math.round(p * 90) + "%"; document.querySelector("#pct").textContent = "%" + Math.round(p * 90); })
         .then((instance) => {
