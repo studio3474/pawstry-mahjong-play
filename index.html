@@ -11,6 +11,7 @@
   <title>Purrista Mahjong</title>
   <link rel="icon" type="image/png" href="TemplateData/favicon.png">
   <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+  <link rel="manifest" href="TemplateData/manifest.webmanifest">
   <style>
     html, body { margin: 0; padding: 0; height: 100%; background: #1f3d3a; overflow: hidden; overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
@@ -137,13 +138,13 @@
     const quoteTimer = setInterval(showQuote, 3500);
     const buildUrl = "Build";
     const config = {
-      dataUrl: buildUrl + "/574580914357f325d4a8542e3782b2e4.data.unityweb",
-      frameworkUrl: buildUrl + "/efa181270e382c90103ec5b93a88f427.framework.js.unityweb",
-      codeUrl: buildUrl + "/5b5f510d8e9d556ac88e606e176e5928.wasm.unityweb",
+      dataUrl: buildUrl + "/0e5b2a9168eb428c2650ff6be29a2795.data.unityweb",
+      frameworkUrl: buildUrl + "/b28335b457e4159a1832a6f52eb1e2dc.framework.js.unityweb",
+      codeUrl: buildUrl + "/d47305f18151b8620b1db87d0a6f681e.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "STudio3474",
       productName: "Purrista Mahjong",
-      productVersion: "0.32.0",
+      productVersion: "0.32.1",
       // phones report 3x; 2x keeps iOS Safari inside its memory limits
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner: (text, type) => { if (type === "error") { msg.dataset.error = "1"; msg.textContent = text; } },
@@ -164,15 +165,34 @@
                            : "Your browser does not support WebGL 2. Please try an up-to-date Chrome, Safari 15+ or Edge.";
     }
     const script = document.createElement("script");
-    script.src = buildUrl + "/2e3b026be80f733878213e93139bb389.loader.js";
+    script.src = buildUrl + "/e9234361237ad1ca2f69a3fcf2117ce6.loader.js";
     script.onload = () => {
       createUnityInstance(canvas, config, p => { fill.style.width = Math.round(p * 90) + "%"; document.querySelector("#pct").textContent = "%" + Math.round(p * 90); })
         .then((instance) => {
           window.purristaUnity = instance;
           // the cloud copy goes up when the tab is hidden or closed (a browser gives no "app paused" otherwise)
           var hidden = function () { try { instance.SendMessage("PurristaCloud", "OnPageHidden", ""); } catch (e) { } };
-          document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") hidden(); });
+          var shown = function () { try { instance.SendMessage("PurristaCloud", "OnPageShown", ""); } catch (e) { } };
+          document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") hidden(); else shown(); });
           window.addEventListener("pagehide", hidden);
+          window.addEventListener("pageshow", function (ev) { if (ev.persisted) shown(); });
+          // iPhone home-screen web app: the canvas runs under the notch and the home bar (like the Android game, the
+          // background and snow fill the whole screen), so the page measures those strips and tells the game, which
+          // keeps its buttons clear of them exactly as on a phone
+          var probe = document.createElement("div");
+          probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;"
+            + "padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";
+          document.body.appendChild(probe);
+          var sendInsets = function () {
+            try {
+              var cs = getComputedStyle(probe), k = canvas.clientHeight > 0 ? canvas.height / canvas.clientHeight : 1;
+              var v = [cs.paddingTop, cs.paddingBottom, cs.paddingLeft, cs.paddingRight].map(function (x) { return Math.round((parseFloat(x) || 0) * k); });
+              instance.SendMessage("PurristaCloud", "OnSafeInsets", v.join(","));
+            } catch (e) { }
+          };
+          [300, 1500, 4000].forEach(function (t) { setTimeout(sendInsets, t); });
+          window.addEventListener("resize", function () { setTimeout(sendInsets, 200); });
+          window.addEventListener("orientationchange", function () { setTimeout(sendInsets, 400); });
           clearInterval(quoteTimer); fill.style.width = "100%"; document.querySelector("#pct").textContent = "%100"; setTimeout(() => { loading.style.transition = "opacity .35s"; loading.style.opacity = "0"; setTimeout(() => { loading.style.display = "none"; }, 380); }, 350); })
         .catch(e => { msg.textContent = String(e); });
     };
