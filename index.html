@@ -114,7 +114,7 @@
     const canvas = document.querySelector("#unity-canvas");
     const loading = document.querySelector("#loading");
     (function () {
-      const d = new Date(), m = d.getMonth(), day = d.getDate();
+      const d = new Date(Date.now() + 3 * 3600 * 1000), m = d.getUTCMonth(), day = d.getUTCDate();   // Turkey time, as in the game
       if (!((m === 11 && day >= 15) || (m === 0 && day <= 3))) return;
       const box = document.querySelector("#snow");
       for (let i = 0; i < 28; i++) {
@@ -138,13 +138,13 @@
     const quoteTimer = setInterval(showQuote, 3500);
     const buildUrl = "Build";
     const config = {
-      dataUrl: buildUrl + "/0e5b2a9168eb428c2650ff6be29a2795.data.unityweb",
-      frameworkUrl: buildUrl + "/b28335b457e4159a1832a6f52eb1e2dc.framework.js.unityweb",
-      codeUrl: buildUrl + "/d47305f18151b8620b1db87d0a6f681e.wasm.unityweb",
+      dataUrl: buildUrl + "/765e33f6dfff72b7211eb8c926e16213.data.unityweb",
+      frameworkUrl: buildUrl + "/52ae1320343ab0fd222e9e9c58a2d843.framework.js.unityweb",
+      codeUrl: buildUrl + "/af8a3dc8c9a6ee4cb9750ea0b190c11d.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "STudio3474",
       productName: "Purrista Mahjong",
-      productVersion: "0.32.1",
+      productVersion: "0.32.2",
       // phones report 3x; 2x keeps iOS Safari inside its memory limits
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner: (text, type) => { if (type === "error") { msg.dataset.error = "1"; msg.textContent = text; } },
@@ -165,7 +165,7 @@
                            : "Your browser does not support WebGL 2. Please try an up-to-date Chrome, Safari 15+ or Edge.";
     }
     const script = document.createElement("script");
-    script.src = buildUrl + "/e9234361237ad1ca2f69a3fcf2117ce6.loader.js";
+    script.src = buildUrl + "/8ae7f45b272bca1690176a0f4e79967f.loader.js";
     script.onload = () => {
       createUnityInstance(canvas, config, p => { fill.style.width = Math.round(p * 90) + "%"; document.querySelector("#pct").textContent = "%" + Math.round(p * 90); })
         .then((instance) => {

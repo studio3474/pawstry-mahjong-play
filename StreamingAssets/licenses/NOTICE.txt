@@ -1,0 +1,20 @@
+Purrista Mahjong - Third-party notices
+
+This game is made with Unity (Unity Technologies, Unity Software Licence).
+Unity Gaming Services are used for the account, cloud save and league.
+Unity Mobile Notifications, Input System and uGUI: Unity Technologies, Unity Companion License.
+
+The full licence text of each component below is in this folder.
+
+FONTS
+- Paytone One - Copyright 2011 The Paytone Project Authors. SIL Open Font License 1.1. (PaytoneOne-OFL.txt)
+- Varela Round - Copyright 2023 The Varela Round Project Authors. SIL Open Font License 1.1. (VarelaRound-OFL.txt)
+
+LIBRARIES
+- PrimeTween - Copyright 2023 Kyrylo Kuzyk. (PrimeTween-LICENSE.txt)
+- Rigby2D runtime - Copyright (c) 2026 jaisurya-dev-art. MIT License. (Rigby2D-LICENSE.txt)
+- UI Particle (ParticleEffectForUGUI) - Copyright 2018-2026 mob-sakai. MIT License. (UIParticle-LICENSE.txt)
+- Facebook SDK for Unity - Meta Platforms, Inc., Facebook Platform licence. Only for the optional Facebook sign-in.
+
+ART AND SOUND
+The drawings, characters and cafe art were made for Studio3474. Sounds are generated in code inside the game.
